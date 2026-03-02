@@ -1,0 +1,96 @@
+<navigation-bar title="规则管理" back="{{true}}" color="#1E293B" background="#F8FAFC" />
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="container">
+
+    <!-- Tab -->
+    <view class="tabs">
+      <view class="tab {{tab === 'builtin' ? 'on' : ''}}" bindtap="switchTab" data-tab="builtin">内置规则</view>
+      <view class="tab {{tab === 'custom' ? 'on' : ''}}" bindtap="switchTab" data-tab="custom">自定义规则</view>
+    </view>
+
+    <!-- 内置 -->
+    <block wx:if="{{tab === 'builtin'}}">
+      <view class="filter-row">
+        <picker mode="selector" range="{{categoryNames}}" bindchange="onFilterCategory">
+          <text class="filter-tag {{filterCategory >= 0 ? 'filter-on' : ''}}">{{filterCategory >= 0 ? categoryNames[filterCategory] : '筛选分类'}}</text>
+        </picker>
+        <text class="filter-clear" wx:if="{{filterCategory >= 0}}" bindtap="clearFilter">清除</text>
+      </view>
+
+      <view class="rule-card" wx:for="{{builtinRules}}" wx:key="id"
+            wx:if="{{filterCategory < 0 || item.category === categories[filterCategory]}}">
+        <view class="rule-top">
+          <text class="rule-name">{{item.visaType}}</text>
+          <text class="rule-days">{{item.defaultStayDays >= 0 ? item.defaultStayDays + '天' : '无限制'}}</text>
+        </view>
+        <text class="rule-country">{{item.countryName}}</text>
+        <text class="rule-desc">{{item.description}}</text>
+      </view>
+    </block>
+
+    <!-- 自定义 -->
+    <block wx:if="{{tab === 'custom'}}">
+      <view class="add-btn" bindtap="showAddForm">+ 新增自定义规则</view>
+
+      <view class="empty" wx:if="{{customRules.length === 0}}">
+        <text class="empty-title">暂无自定义规则</text>
+      </view>
+
+      <view class="rule-card custom" wx:for="{{customRules}}" wx:key="id">
+        <view class="rule-top">
+          <text class="rule-name">{{item.visaType}}</text>
+          <text class="rule-days">{{item.defaultStayDays}}天</text>
+        </view>
+        <text class="rule-country">{{item.countryName}}</text>
+        <text class="rule-desc">{{item.description}}</text>
+        <view class="rule-acts">
+          <text class="act-edit" bindtap="showEditForm" data-idx="{{index}}">编辑</text>
+          <text class="act-del" bindtap="onDeleteRule" data-idx="{{index}}">删除</text>
+        </view>
+      </view>
+    </block>
+
+    <!-- 表单 -->
+    <view class="form-wrap" wx:if="{{showForm}}">
+      <view class="form-box">
+        <text class="form-heading">{{editingRule ? '编辑规则' : '新增规则'}}</text>
+
+        <view class="form-field">
+          <text class="form-label">适用国籍（空=所有国家）</text>
+          <country-picker value="{{formCountry}}" bind:change="onFormCountry" />
+        </view>
+
+        <view class="form-field">
+          <text class="form-label">签证类型名称</text>
+          <input class="form-input" value="{{formVisaType}}" placeholder="如：L签（旅游）" bindinput="onFormVisaType" />
+        </view>
+
+        <view class="form-field">
+          <text class="form-label">分类</text>
+          <picker mode="selector" range="{{categoryNames}}" value="{{formCategory}}" bindchange="onFormCategory">
+            <view class="form-picker">
+              <text>{{categoryNames[formCategory]}}</text>
+              <text class="arrow">›</text>
+            </view>
+          </picker>
+        </view>
+
+        <view class="form-field">
+          <text class="form-label">停留天数</text>
+          <input class="form-input" type="number" value="{{formStayDays}}" placeholder="如：30" bindinput="onFormStayDays" />
+        </view>
+
+        <view class="form-field">
+          <text class="form-label">说明</text>
+          <input class="form-input" value="{{formDesc}}" placeholder="规则说明" bindinput="onFormDesc" />
+        </view>
+
+        <view class="form-btns">
+          <view class="btn-cancel" bindtap="hideForm">取消</view>
+          <view class="btn-save" bindtap="saveForm">保存</view>
+        </view>
+      </view>
+    </view>
+
+  </view>
+</scroll-view>

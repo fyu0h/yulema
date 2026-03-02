@@ -1,0 +1,49 @@
+<navigation-bar title="历史记录" back="{{true}}" color="#1E293B" background="#F8FAFC" />
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="container">
+
+    <view class="empty" wx:if="{{records.length === 0}}">
+      <text class="empty-title">暂无记录</text>
+      <text class="empty-sub">计算结果会自动保存在这里</text>
+    </view>
+
+    <view class="card {{item.isOverstay ? 'card-danger' : 'card-ok'}}"
+          wx:for="{{records}}" wx:key="id"
+          bindtap="onDetail" data-id="{{item.id}}">
+      <view class="card-top">
+        <text class="card-country">{{item.countryName}}</text>
+        <view class="badge {{item.isOverstay ? 'badge-danger' : 'badge-ok'}}">
+          <text>{{item.isOverstay ? '逾期' : '正常'}}</text>
+        </view>
+      </view>
+      <text class="card-visa">{{item.visaType}}</text>
+      <view class="info-grid">
+        <view class="info-col">
+          <text class="info-label">入境</text>
+          <text class="info-val">{{item.entries[0].entryDate}}</text>
+        </view>
+        <view class="info-col">
+          <text class="info-label">出境</text>
+          <text class="info-val">{{item.entries[item.entries.length - 1].exitDate}}</text>
+        </view>
+        <view class="info-col">
+          <text class="info-label">实际</text>
+          <text class="info-val">{{item.actualDays}}天</text>
+        </view>
+        <view class="info-col">
+          <text class="info-label">允许</text>
+          <text class="info-val">{{item.allowedDays >= 0 ? item.allowedDays + '天' : '无限制'}}</text>
+        </view>
+      </view>
+      <view class="overstay-bar" wx:if="{{item.isOverstay}}">
+        <text>逾期 {{item.overstayDays}} 天</text>
+      </view>
+      <text class="card-seq">#{{index + 1}}</text>
+    </view>
+
+    <view class="clear-wrap" wx:if="{{records.length > 0}}">
+      <text class="clear-btn" bindtap="onClear">清空历史记录</text>
+    </view>
+
+  </view>
+</scroll-view>

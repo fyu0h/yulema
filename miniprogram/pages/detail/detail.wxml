@@ -1,0 +1,80 @@
+<navigation-bar title="计算详情" back="{{true}}" color="#1E293B" background="#F8FAFC" />
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="container" wx:if="{{record}}">
+
+    <!-- Status Header -->
+    <view class="status-bar {{record.isOverstay ? 'is-danger' : 'is-ok'}}">
+      <text class="status-text">{{record.isOverstay ? '逾期居留' : '未逾期'}}</text>
+      <text class="status-sub" wx:if="{{record.isOverstay}}">超出 {{record.overstayDays}} 天</text>
+      <text class="status-sub" wx:else>在允许范围内</text>
+    </view>
+
+    <!-- Basic Info -->
+    <view class="card">
+      <view class="card-heading">基本信息</view>
+      <view class="info-row">
+        <text class="info-label">国籍</text>
+        <text class="info-val">{{record.countryName}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">签证类型</text>
+        <text class="info-val">{{record.visaType}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">允许停留</text>
+        <text class="info-val">{{record.allowedDays >= 0 ? record.allowedDays + ' 天' : '无限制'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">合法截止日</text>
+        <text class="info-val val-primary">{{record.deadline}}</text>
+      </view>
+    </view>
+
+    <!-- Entry/Exit Records -->
+    <view class="card">
+      <view class="card-heading">入出境记录</view>
+      <view class="entry-item" wx:for="{{record.entries}}" wx:key="index">
+        <text class="entry-seq">#{{index + 1}}</text>
+        <view class="entry-dates">
+          <view class="entry-row">
+            <text class="entry-label">入境</text>
+            <text class="entry-val">{{item.entryDate}}</text>
+          </view>
+          <view class="entry-row">
+            <text class="entry-label">出境</text>
+            <text class="entry-val">{{item.exitDate}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Result -->
+    <view class="card">
+      <view class="card-heading">计算结果</view>
+      <view class="info-row">
+        <text class="info-label">实际停留</text>
+        <text class="info-val">{{record.actualDays}} 天</text>
+      </view>
+      <view class="info-row" wx:if="{{record.allowedDays >= 0}}">
+        <text class="info-label">允许停留</text>
+        <text class="info-val">{{record.allowedDays}} 天</text>
+      </view>
+      <view class="info-row result-highlight {{record.isOverstay ? 'highlight-danger' : 'highlight-ok'}}">
+        <text class="info-label">{{record.isOverstay ? '逾期天数' : '剩余天数'}}</text>
+        <text class="info-val highlight-val">{{record.isOverstay ? record.overstayDays : (record.allowedDays >= 0 ? record.allowedDays - record.actualDays : '—')}} {{record.isOverstay || record.allowedDays >= 0 ? '天' : ''}}</text>
+      </view>
+    </view>
+
+    <!-- Policy -->
+    <view class="card" wx:if="{{record.policyDesc}}">
+      <view class="card-heading">政策依据</view>
+      <text class="policy-text">{{record.policyDesc}}</text>
+    </view>
+
+    <!-- Timestamp -->
+    <view class="timestamp">
+      <text>计算时间：{{calcTime}}</text>
+    </view>
+
+  </view>
+</scroll-view>

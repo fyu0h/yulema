@@ -1,0 +1,210 @@
+<navigation-bar title="逾期居留计算器" back="{{false}}" color="#1E293B" background="#F8FAFC" />
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="container">
+
+    <!-- 标题 -->
+    <view class="header">
+      <text class="header-title">停留期限计算</text>
+      <text class="header-sub">输入入出境信息，判断是否逾期居留</text>
+    </view>
+
+    <!-- 模式切换 -->
+    <view class="toggle triple">
+      <view class="toggle-item {{calcMode === 'simple' ? 'on' : ''}}" bindtap="onCalcMode" data-mode="simple">通用计算</view>
+      <view class="toggle-item {{calcMode === 'rolling' ? 'on' : ''}}" bindtap="onCalcMode" data-mode="rolling">180天累计</view>
+      <view class="toggle-item {{calcMode === 'visa' ? 'on' : ''}}" bindtap="onCalcMode" data-mode="visa">签证查询</view>
+    </view>
+
+    <!-- ========== 通用计算模式 ========== -->
+    <block wx:if="{{calcMode === 'simple'}}">
+      <view class="card">
+        <view class="field">
+          <text class="field-label">允许停留天数</text>
+          <input class="field-input" type="number" value="{{simpleAllowedDays}}"
+                 placeholder="如：30" bindinput="onSimpleAllowedDays" />
+        </view>
+        <view class="field">
+          <text class="field-label">入境日期</text>
+          <picker mode="date" value="{{simpleEntryDate}}" start="{{minDate}}" end="{{maxDate}}" bindchange="onSimpleEntryDate">
+            <view class="field-picker">
+              <text class="{{simpleEntryDate ? '' : 'placeholder'}}">{{simpleEntryDate || '请选择'}}</text>
+              <text class="arrow">›</text>
+            </view>
+          </picker>
+        </view>
+        <view class="field">
+          <text class="field-label">出境日期</text>
+          <picker mode="date" value="{{simpleExitDate}}" start="{{minDate}}" end="{{maxDate}}" bindchange="onSimpleExitDate">
+            <view class="field-picker">
+              <text class="{{simpleExitDate ? '' : 'placeholder'}}">{{simpleExitDate || '请选择'}}</text>
+              <text class="arrow">›</text>
+            </view>
+          </picker>
+        </view>
+      </view>
+      <view class="primary-btn" bindtap="onCalcSimple">计算</view>
+    </block>
+
+    <!-- ========== 180天累计模式 ========== -->
+    <block wx:if="{{calcMode === 'rolling'}}">
+      <view class="hint">
+        <text>每180日内累计停留不得超过90日（适用于中泰、中马、中哈等互免签证协议国家）</text>
+      </view>
+
+      <view class="card" wx:for="{{rollingEntries}}" wx:key="index">
+        <view class="entry-head">
+          <text class="entry-num">第 {{index + 1}} 次入出境</text>
+          <text class="entry-del" bindtap="removeRollingEntry" data-idx="{{index}}" wx:if="{{rollingEntries.length > 1}}">移除</text>
+        </view>
+        <view class="field">
+          <text class="field-label">入境日期</text>
+          <picker mode="date" value="{{item.entryDate}}" start="{{minDate}}" end="{{maxDate}}" bindchange="onRollingEntryDate" data-idx="{{index}}">
+            <view class="field-picker">
+              <text class="{{item.entryDate ? '' : 'placeholder'}}">{{item.entryDate || '请选择'}}</text>
+              <text class="arrow">›</text>
+            </view>
+          </picker>
+        </view>
+        <view class="field">
+          <text class="field-label">出境日期</text>
+          <picker mode="date" value="{{item.exitDate}}" start="{{minDate}}" end="{{maxDate}}" bindchange="onRollingExitDate" data-idx="{{index}}">
+            <view class="field-picker">
+              <text class="{{item.exitDate ? '' : 'placeholder'}}">{{item.exitDate || '请选择'}}</text>
+              <text class="arrow">›</text>
+            </view>
+          </picker>
+        </view>
+      </view>
+      <view class="add-btn" bindtap="addRollingEntry">+ 添加入出境记录</view>
+      <view class="primary-btn" bindtap="onCalcRolling">计算</view>
+    </block>
+
+    <!-- ========== 签证查询模式 ========== -->
+    <block wx:if="{{calcMode === 'visa'}}">
+      <view class="card">
+        <!-- 国籍 -->
+        <view class="field">
+          <text class="field-label">国籍</text>
+          <country-picker value="{{countryCode}}" bind:change="onCountryChange" />
+        </view>
+
+        <!-- 签证类型 -->
+        <view class="field" wx:if="{{countryCode}}">
+          <text class="field-label">签证类型</text>
+          <picker mode="selector" range="{{visaTypeNames}}" value="{{visaTypeIndex}}"
+                  bindchange="onVisaTypePick" disabled="{{visaTypeNames.length === 0}}">
+            <view class="field-picker">
+              <text class="{{visaTypeIndex >= 0 ? '' : 'placeholder'}}">{{visaTypeIndex >= 0 ? visaTypeNames[visaTypeIndex] : '请选择签证类型'}}</text>
+              <text class="arrow">›</text>
+            </view>
+          </picker>
+          <view class="hint" wx:if="{{selectedPolicy}}">
+            <text>{{selectedPolicy.description}}</text>
+          </view>
+        </view>
+
+        <!-- 允许停留天数 -->
+        <view class="field" wx:if="{{selectedPolicy}}">
+          <text class="field-label">允许停留天数</text>
+          <input class="field-input" type="number" value="{{allowedDays}}"
+                 placeholder="允许停留天数" bindinput="onAllowedDaysInput"
+                 disabled="{{allowedDays === '不限'}}" />
+        </view>
+
+        <!-- 模式切换 -->
+        <view class="field" wx:if="{{selectedPolicy}}">
+          <text class="field-label">入出境模式</text>
+          <view class="toggle">
+            <view class="toggle-item {{mode === 'single' ? 'on' : ''}}" bindtap="onModeSwitch">单次</view>
+            <view class="toggle-item {{mode === 'multi' ? 'on' : ''}}" bindtap="onModeSwitch">多次</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 单次日期 -->
+      <block wx:if="{{mode === 'single' && selectedPolicy}}">
+        <view class="card">
+          <view class="field">
+            <text class="field-label">入境日期</text>
+            <picker mode="date" value="{{entryDate}}" start="{{minDate}}" end="{{maxDate}}" bindchange="onEntryDateChange">
+              <view class="field-picker">
+                <text class="{{entryDate ? '' : 'placeholder'}}">{{entryDate || '请选择'}}</text>
+                <text class="arrow">›</text>
+              </view>
+            </picker>
+          </view>
+          <view class="field">
+            <text class="field-label">出境日期</text>
+            <picker mode="date" value="{{exitDate}}" start="{{minDate}}" end="{{maxDate}}" bindchange="onExitDateChange">
+              <view class="field-picker">
+                <text class="{{exitDate ? '' : 'placeholder'}}">{{exitDate || '请选择'}}</text>
+                <text class="arrow">›</text>
+              </view>
+            </picker>
+          </view>
+        </view>
+      </block>
+
+      <!-- 多次日期 -->
+      <block wx:if="{{mode === 'multi' && selectedPolicy}}">
+        <view class="card" wx:for="{{entries}}" wx:key="index">
+          <view class="entry-head">
+            <text class="entry-num">第 {{index + 1}} 次</text>
+            <text class="entry-del" bindtap="removeEntry" data-idx="{{index}}" wx:if="{{entries.length > 1}}">移除</text>
+          </view>
+          <view class="field">
+            <text class="field-label">入境</text>
+            <picker mode="date" value="{{item.entryDate}}" start="{{minDate}}" end="{{maxDate}}" bindchange="onMultiEntryDate" data-idx="{{index}}">
+              <view class="field-picker">
+                <text class="{{item.entryDate ? '' : 'placeholder'}}">{{item.entryDate || '选择日期'}}</text>
+                <text class="arrow">›</text>
+              </view>
+            </picker>
+          </view>
+          <view class="field">
+            <text class="field-label">出境</text>
+            <picker mode="date" value="{{item.exitDate}}" start="{{minDate}}" end="{{maxDate}}" bindchange="onMultiExitDate" data-idx="{{index}}">
+              <view class="field-picker">
+                <text class="{{item.exitDate ? '' : 'placeholder'}}">{{item.exitDate || '选择日期'}}</text>
+                <text class="arrow">›</text>
+              </view>
+            </picker>
+          </view>
+        </view>
+        <view class="add-btn" bindtap="addEntry">+ 添加入出境记录</view>
+      </block>
+
+      <!-- 计算 -->
+      <view class="primary-btn" bindtap="onCalc" wx:if="{{selectedPolicy}}">计算</view>
+    </block>
+
+    <!-- 结果 -->
+    <result-card
+      visible="{{showResult}}"
+      actualDays="{{resultActualDays}}"
+      allowedDays="{{resultAllowedDays}}"
+      isOverstay="{{resultIsOverstay}}"
+      overstayDays="{{resultOverstayDays}}"
+      deadline="{{resultDeadline}}"
+      policyDesc="{{resultPolicyDesc}}"
+    />
+
+    <!-- 底部链接 -->
+    <view class="links">
+      <view class="link-item" bindtap="goHistory">
+        <text>历史记录</text>
+        <text class="arrow">›</text>
+      </view>
+      <view class="link-item" bindtap="goRules">
+        <text>规则管理</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 版本号 -->
+    <view class="version">
+      <text>v1.0.5</text>
+    </view>
+
+  </view>
+</scroll-view>

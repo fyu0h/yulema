@@ -1,0 +1,173 @@
+page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.scrollarea {
+  flex: 1;
+  overflow-y: hidden;
+}
+
+.container {
+  padding: 20rpx 32rpx 40rpx;
+}
+
+/* Empty */
+.empty {
+  text-align: center;
+  padding: 140rpx 0 80rpx;
+}
+
+.empty-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--c-text2);
+}
+
+.empty-sub {
+  display: block;
+  font-size: 26rpx;
+  color: var(--c-text3);
+  margin-top: 8rpx;
+}
+
+/* Card */
+.card {
+  position: relative;
+  background: var(--c-card);
+  border-radius: var(--r-lg);
+  padding: 24rpx 28rpx;
+  margin-bottom: 16rpx;
+  border-left: 6rpx solid var(--c-success);
+  box-shadow: var(--c-shadow);
+  animation: fadeUp 300ms ease-out;
+  transition: transform 200ms ease;
+}
+
+.card:active {
+  transform: scale(0.98);
+}
+
+.card-danger {
+  border-left-color: var(--c-danger);
+}
+
+.card-ok {
+  border-left-color: var(--c-success);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4rpx;
+}
+
+.card-country {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--c-text);
+}
+
+.badge {
+  padding: 4rpx 16rpx;
+  border-radius: var(--r-full);
+  font-size: 22rpx;
+  font-weight: 600;
+  animation: fadeIn 350ms ease-out;
+}
+
+.badge-ok {
+  background: var(--c-success-bg);
+  color: var(--c-success);
+}
+
+.badge-danger {
+  background: var(--c-danger-bg);
+  color: var(--c-danger);
+}
+
+.card-visa {
+  display: block;
+  font-size: 24rpx;
+  color: var(--c-text3);
+  margin-bottom: 16rpx;
+}
+
+/* Info Grid */
+.info-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.info-col {
+  width: 50%;
+  padding: 6rpx 0;
+  display: flex;
+  align-items: center;
+}
+
+.info-label {
+  font-size: 24rpx;
+  color: var(--c-text3);
+  width: 64rpx;
+}
+
+.info-val {
+  font-size: 26rpx;
+  color: var(--c-text2);
+  font-weight: 500;
+}
+
+/* Seq */
+.card-seq {
+  position: absolute;
+  right: 24rpx;
+  bottom: 20rpx;
+  font-size: 22rpx;
+  color: var(--c-text3);
+  font-weight: 600;
+}
+
+/* Overstay */
+.overstay-bar {
+  margin-top: 12rpx;
+  padding: 10rpx 16rpx;
+  background: var(--c-danger-bg);
+  border-radius: var(--r);
+}
+
+.overstay-bar text {
+  font-size: 26rpx;
+  color: var(--c-danger);
+  font-weight: 700;
+}
+
+/* Clear */
+.clear-wrap {
+  text-align: center;
+  padding: 32rpx 0 60rpx;
+}
+
+.clear-btn {
+  font-size: 28rpx;
+  color: var(--c-danger);
+  transition: opacity 200ms ease;
+}
+
+.clear-btn:active {
+  opacity: 0.6;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16rpx); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}

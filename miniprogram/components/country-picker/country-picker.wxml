@@ -1,0 +1,11 @@
+<picker
+  mode="selector"
+  range="{{countryNames}}"
+  value="{{selectedIndex}}"
+  bindchange="onPickerChange"
+>
+  <view class="picker-trigger">
+    <text class="picker-label">{{displayName}}</text>
+    <text class="picker-arrow">›</text>
+  </view>
+</picker>

@@ -1,0 +1,31 @@
+<view class="result" wx:if="{{visible}}">
+  <view class="result-top {{isOverstay ? 'is-danger' : 'is-ok'}}">
+    <text class="result-status">{{isOverstay ? '逾期居留' : '未逾期'}}</text>
+  </view>
+  <view class="result-body">
+    <view class="row">
+      <text class="row-label">实际停留</text>
+      <text class="row-val">{{actualDays}} 天</text>
+    </view>
+    <view class="row" wx:if="{{allowedDays >= 0}}">
+      <text class="row-label">允许停留</text>
+      <text class="row-val">{{allowedDays}} 天</text>
+    </view>
+    <view class="row" wx:if="{{allowedDays < 0}}">
+      <text class="row-label">允许停留</text>
+      <text class="row-val">无限制</text>
+    </view>
+    <view class="row row-danger" wx:if="{{isOverstay}}">
+      <text class="row-label danger-label">逾期天数</text>
+      <text class="row-val danger-val">{{overstayDays}} 天</text>
+    </view>
+    <view class="row">
+      <text class="row-label">合法截止日</text>
+      <text class="row-val val-primary">{{deadline}}</text>
+    </view>
+    <view class="row row-col">
+      <text class="row-label">政策依据</text>
+      <text class="row-policy">{{policyDesc}}</text>
+    </view>
+  </view>
+</view>

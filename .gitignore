@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# WeChat DevTools
+project.private.config.json
+
+# Claude Code
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

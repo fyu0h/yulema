@@ -1,0 +1,143 @@
+import { VisaPolicy } from '../types/visa';
+
+export const visaPolicies: VisaPolicy[] = [
+  {
+    id: 'visa-L', country: '*', countryName: '所有国家',
+    visaType: 'L签（旅游）', category: 'visa',
+    defaultStayDays: 30, description: '旅游签证，单次入境，停留不超过30天',
+    isCustom: false,
+  },
+  {
+    id: 'visa-M', country: '*', countryName: '所有国家',
+    visaType: 'M签（商贸）', category: 'visa',
+    defaultStayDays: 30, description: '商贸签证，单次入境，停留不超过30天',
+    isCustom: false,
+  },
+  {
+    id: 'visa-F', country: '*', countryName: '所有国家',
+    visaType: 'F签（交流）', category: 'visa',
+    defaultStayDays: 30, description: '交流访问签证，单次入境，停留不超过30天',
+    isCustom: false,
+  },
+  {
+    id: 'visa-Z', country: '*', countryName: '所有国家',
+    visaType: 'Z签（工作）', category: 'visa',
+    defaultStayDays: 30, description: '工作签证，入境后30天内须办理工作类居留许可',
+    isCustom: false,
+  },
+  {
+    id: 'visa-X1', country: '*', countryName: '所有国家',
+    visaType: 'X1签（长期学习）', category: 'visa',
+    defaultStayDays: 30, description: '长期学习签证，入境后30天内须办理学习类居留许可',
+    isCustom: false,
+  },
+  {
+    id: 'visa-X2', country: '*', countryName: '所有国家',
+    visaType: 'X2签（短期学习）', category: 'visa',
+    defaultStayDays: 180, description: '短期学习签证，停留不超过180天',
+    isCustom: false,
+  },
+  {
+    id: 'visa-S1', country: '*', countryName: '所有国家',
+    visaType: 'S1签（长期私人）', category: 'visa',
+    defaultStayDays: 30, description: '长期私人事务签证，入境后30天内须办理居留许可',
+    isCustom: false,
+  },
+  {
+    id: 'visa-S2', country: '*', countryName: '所有国家',
+    visaType: 'S2签（短期私人）', category: 'visa',
+    defaultStayDays: 180, description: '短期私人事务签证，停留不超过180天',
+    isCustom: false,
+  },
+  {
+    id: 'visa-Q1', country: '*', countryName: '所有国家',
+    visaType: 'Q1签（长期团聚）', category: 'visa',
+    defaultStayDays: 30, description: '长期团聚签证，入境后30天内须办理居留许可',
+    isCustom: false,
+  },
+  {
+    id: 'visa-Q2', country: '*', countryName: '所有国家',
+    visaType: 'Q2签（短期团聚）', category: 'visa',
+    defaultStayDays: 180, description: '短期团聚签证，停留不超过180天',
+    isCustom: false,
+  },
+  {
+    id: 'visa-J1', country: '*', countryName: '所有国家',
+    visaType: 'J1签（常驻记者）', category: 'visa',
+    defaultStayDays: 30, description: '常驻记者签证，入境后30天内须办理居留许可',
+    isCustom: false,
+  },
+  {
+    id: 'visa-J2', country: '*', countryName: '所有国家',
+    visaType: 'J2签（临时记者）', category: 'visa',
+    defaultStayDays: 30, description: '临时采访记者签证，停留不超过30天',
+    isCustom: false,
+  },
+  {
+    id: 'visa-C', country: '*', countryName: '所有国家',
+    visaType: 'C签（机组）', category: 'visa',
+    defaultStayDays: 30, description: '机组、船员签证，停留不超过30天',
+    isCustom: false,
+  },
+  {
+    id: 'visa-G', country: '*', countryName: '所有国家',
+    visaType: 'G签（过境）', category: 'visa',
+    defaultStayDays: 7, description: '过境签证，停留不超过7天',
+    isCustom: false,
+  },
+  {
+    id: 'visa-R', country: '*', countryName: '所有国家',
+    visaType: 'R签（人才）', category: 'visa',
+    defaultStayDays: 30, description: '人才签证，入境后30天内须办理居留许可',
+    isCustom: false,
+  },
+  {
+    id: 'visa-D', country: '*', countryName: '所有国家',
+    visaType: 'D签（永居）', category: 'visa',
+    defaultStayDays: -1, description: '永久居留签证，无停留期限限制',
+    isCustom: false,
+  },
+  // 互免签证协议 — 每180日累计停留不超过90日
+  {
+    id: 'mfqz-THA', country: 'TH', countryName: '泰国',
+    visaType: '互免签证（普通护照）', category: 'visa_free',
+    defaultStayDays: 30, description: '中泰互免签证，单次停留不超过30日，每180日累计不超过90日',
+    rule: { periodDays: 180, maxStayDays: 90 },
+    isCustom: false,
+  },
+  {
+    id: 'mfqz-MYS', country: 'MY', countryName: '马来西亚',
+    visaType: '互免签证（普通护照）', category: 'visa_free',
+    defaultStayDays: 30, description: '中马互免签证，自2025年7月17日起生效，单次停留不超过30日，每180日累计不超过90日',
+    rule: { periodDays: 180, maxStayDays: 90 },
+    isCustom: false,
+  },
+  {
+    id: 'mfqz-KAZ', country: 'KZ', countryName: '哈萨克斯坦',
+    visaType: '互免签证（普通护照）', category: 'visa_free',
+    defaultStayDays: 30, description: '中哈互免签证，单次停留不超过30日，每180日累计不超过90日',
+    rule: { periodDays: 180, maxStayDays: 90 },
+    isCustom: false,
+  },
+  {
+    id: 'mfqz-GEO', country: 'GE', countryName: '格鲁吉亚',
+    visaType: '互免签证（普通护照）', category: 'visa_free',
+    defaultStayDays: 30, description: '中格互免签证，单次停留不超过30日，每180日累计不超过90日',
+    rule: { periodDays: 180, maxStayDays: 90 },
+    isCustom: false,
+  },
+  {
+    id: 'mfqz-ATG', country: 'AG', countryName: '安提瓜和巴布达',
+    visaType: '互免签证（普通护照）', category: 'visa_free',
+    defaultStayDays: 30, description: '互免签证，每180日累计不超过90日',
+    rule: { periodDays: 180, maxStayDays: 90 },
+    isCustom: false,
+  },
+  {
+    id: 'mfqz-SLB', country: 'SB', countryName: '所罗门群岛',
+    visaType: '互免签证（普通护照）', category: 'visa_free',
+    defaultStayDays: 30, description: '互免签证，单次停留不超过30日，每180日累计不超过90日',
+    rule: { periodDays: 180, maxStayDays: 90 },
+    isCustom: false,
+  },
+];

@@ -1,0 +1,16 @@
+.picker-trigger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12rpx 0;
+}
+
+.picker-label {
+  font-size: 30rpx;
+  color: var(--c-text, #1E293B);
+}
+
+.picker-arrow {
+  font-size: 36rpx;
+  color: var(--c-text3, #94A3B8);
+}
